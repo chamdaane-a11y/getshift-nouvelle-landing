@@ -14,7 +14,7 @@ h1 span,.jour h2 span,.scene h2 span{display:block}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 section{position:relative}
 /* Le fil : une boule de cuivre traverse la page par les bords et remplit l'objet suivant. */
-#fil{position:absolute;left:0;top:0;z-index:5;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:var(--cuivre);pointer-events:none;will-change:transform;visibility:hidden}
+#fil{position:absolute;left:0;top:0;z-index:5;width:68px;height:68px;border-radius:50%;background:var(--cuivre);pointer-events:none;will-change:transform;visibility:hidden}
 .cuivre{color:#fff}
 .calme #fil{display:none}.calme .cuivre{background:var(--cuivre)!important}
 .bouton{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:28px;background:var(--encre);color:#fff;font-size:18px;font-weight:650;text-decoration:none;white-space:nowrap;transition:transform 160ms var(--sortie)}
@@ -76,7 +76,7 @@ h1 span{display:inline}h1 span:nth-child(2)::after,h1 span:nth-child(4)::after{c
 .phrase h2{font-size:clamp(24px,2.3vw,40px);line-height:1.05;letter-spacing:-.02em;font-stretch:90%}
 .champ{margin-top:clamp(18px,3vh,34px)}
 .miroir,#dite{font:700 min(9.4vw,17vh)/.98 "Instrument Sans",sans-serif;font-stretch:80%;letter-spacing:-.035em;white-space:pre-wrap;overflow-wrap:break-word;padding:0 0 .12em;margin:0;width:100%}
-.miroir{min-height:1.1em}.miroir mark{background:none;color:var(--barre)}
+.miroir{min-height:1.1em}.miroir span{visibility:hidden}.miroir.tenu u{visibility:hidden}.miroir mark{background:none;color:var(--barre)}
 .miroir u{display:inline-block;width:.07em;height:.82em;margin:0 -.07em 0 .05em;vertical-align:-.08em;background:var(--cuivre);animation:bat 1.1s steps(1) 7}
 @keyframes bat{50%{opacity:0}}
 .champ:focus-within .miroir u{display:none}
@@ -90,11 +90,12 @@ h1 span{display:inline}h1 span:nth-child(2)::after,h1 span:nth-child(4)::after{c
 /* 4. L'examen : les marches sont déjà le sol de la suite */
 .examen{color:#fff}
 .scene{position:relative;height:72svh;min-height:490px;max-height:860px;background:var(--ciel);color:var(--encre);overflow:hidden}
-.scene h2{position:absolute;z-index:4;left:var(--m);top:clamp(26px,5vh,70px);font-size:min(6.4vw,11vh)}
+#grimpe{z-index:3}.scene h2{pointer-events:none;position:absolute;z-index:4;left:var(--m);top:clamp(26px,5vh,70px);font-size:min(6.4vw,11vh)}
 .scene h2 span{display:inline}.scene h2 span:nth-child(2)::after,.scene h2 span:nth-child(4)::after{content:"";display:block}.scene h2,#voix{line-height:1.03}
 #marches{position:absolute;inset:0;z-index:1}
 #marches button{white-space:nowrap;position:absolute;bottom:0;border:0;margin:0;padding:22px 20px;display:flex;align-items:flex-start;text-align:left;font:inherit;font-size:clamp(16px,1.35vw,23px);color:#fff;background:var(--sol);cursor:pointer}
 #marches button:first-child{padding-left:var(--m)}
+#marches button{transition:color 160ms ease}#marches button:not(.sous){color:#B9C8F5}
 #marches button:focus-visible{outline-offset:-9px}
 .etape{position:relative;z-index:4;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto;gap:28px 48px;align-items:start;padding:0 var(--m)}
 #quoi{font-size:clamp(36px,4.6vw,84px)}
@@ -119,18 +120,22 @@ h1 span{display:inline}h1 span:nth-child(2)::after,h1 span:nth-child(4)::after{c
 /* 6. Le prix : la boule du début devient le bouton */
 .prix{background:var(--nuit);color:#fff;padding:0 var(--m) 24px}
 .prix>*{position:relative;z-index:4}
-.prix h2{font-size:min(39.5vw,88vh);line-height:.8;letter-spacing:-.025em;margin-left:-.045em;font-stretch:75%;padding-bottom:.1em}
-.offre{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 60px;align-items:center;margin-top:clamp(20px,4vh,50px)}
+.prix h2{font-size:min(39.5vw,max(50vh,(100svh - 285px)/.84));line-height:.8;letter-spacing:-.025em;margin-left:-.045em;font-stretch:75%;padding-bottom:.04em;white-space:nowrap}
+/* le « i » attend son point : c'est la boule qui le pose. Deux copies du mot, la blanche et la cuivre, découverte par un cercle. */
+.mot{display:block}.plein{position:absolute;left:0;top:0;color:var(--cuivre);clip-path:circle(0px at 0px 0px)}
+.i{position:relative;display:inline-block}.i s{display:inline-block;text-decoration:none;transform-origin:50% 95%}
+.i b{position:absolute;left:50%;top:.031em;width:.158em;height:.158em;margin-left:-.079em;border-radius:50%;background:currentColor}
+.offre{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 60px;align-items:center;margin-top:clamp(20px,3.4vh,50px)}
 .offre p{font-size:clamp(18px,1.65vw,28px);line-height:1.38;max-width:44ch}
 .finir{display:inline-flex;align-items:center;justify-content:center;min-height:clamp(68px,11vh,108px);padding:0 clamp(34px,4vw,72px);border-radius:999px;font-size:clamp(20px,2vw,34px);font-weight:650;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
 .offre .pro{font-size:16px;color:#B9C8F5;max-width:52ch}
-footer{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;margin-top:clamp(50px,10vh,120px);font-size:15px;color:#B9C8F5}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;margin-top:clamp(20px,4vh,90px);font-size:15px;color:#B9C8F5}
 footer a{display:inline-flex;align-items:center;min-height:44px}footer span{margin-left:auto}
 
 /* Entre les deux : une tablette tenue droite */
 @media (max-width:1000px) and (min-width:701px){
  .jour{grid-template:auto minmax(0,1fr) auto/1fr 1fr;column-gap:28px;row-gap:44px}.jour h2{grid-area:1/1/2/3;padding:0 var(--m);font-size:9.6vw}#matin{grid-area:2/1/3/2;min-height:52svh}#aprem{grid-area:2/2/3/3;height:66%;align-self:end}.total{grid-area:3/1/4/3;padding:0 var(--m)}.total b{font-size:17vw}
- h1{left:var(--m);top:96px;font-size:min(10.6vw,10vh)}.suite{left:var(--m);top:calc(116px + min(29.9vw,28.2vh))}.etape{grid-template-columns:1fr 1fr}.reglages{flex-direction:row}.offre{grid-template-columns:1fr}.finir{justify-self:start}
+ h1{left:var(--m);top:96px;font-size:min(10.6vw,10vh)}.suite{left:var(--m);top:calc(116px + min(29.9vw,28.2vh))}.etape{grid-template-columns:1fr 1fr}.reglages{flex-direction:row}.offre{grid-template-columns:1fr}.finir{justify-self:end;order:-1}
 }
 /* Téléphone : une scène, une tâche à la fois, le pouce en bas */
 @media (max-width:700px){
@@ -166,10 +171,10 @@ footer a{display:inline-flex;align-items:center;min-height:44px}footer span{marg
  .reglages{flex-direction:row}
  .ton{padding-top:120px}.ton h2{font-size:22px}
  #voix{font-size:min(12.5vw,58px);min-height:3.9em;line-height:1}
- .rail{height:68px}#pouce{top:4px;width:60px;height:60px;margin-left:-30px}#fil{width:60px;height:60px;margin:-30px 0 0 -30px}
+ .rail{height:68px}#pouce{top:4px;width:60px;height:60px;margin-left:-30px}
  .aussi{font-size:25px;margin-top:84px;max-width:none}
  .prix h2{font-size:36.4vw}
- .offre{grid-template-columns:1fr;gap:22px}.finir{width:100%;font-size:20px;padding:0}
+ .offre{grid-template-columns:1fr;gap:22px}.finir{width:100%;font-size:20px;padding:0;order:-1}
  footer span{margin-left:0;width:100%}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.miroir u{animation:none}.bouton,.reglages button{transition-duration:.01ms}}
@@ -217,7 +222,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}footer span{marg
 </section>
 
 <section class="prix" id="prix" aria-labelledby="t6">
-<h2 id="t6">Gratuit</h2>
+<h2 id="t6" aria-label="Gratuit"><span class="mot" aria-hidden="true">Gratu<span class="i"><s>ı</s><b></b></span>t</span><span class="mot plein" aria-hidden="true">Gratu<span class="i"><s>ı</s><b></b></span>t</span></h2>
 <div class="offre"><p>Sans carte bancaire. Tâches et équipes illimitées, plan de demain, objectifs, et 50 demandes par jour à l'assistant.</p>
 <a class="cuivre finir" href="https://usegetshift.com/#/register"><span>Créer mon compte gratuit</span></a>
 <p class="pro">Le Pro arrive bientôt, à 4,99 € par mois : assistant sans limite, plans sur plusieurs semaines, exports.</p></div>
@@ -266,41 +271,53 @@ const TEL = matchMedia('(max-width:700px)'), TAB = matchMedia('(min-width:701px)
 const bordG = () => marge * .82 - rayon, bordD = () => W - bordG(); // la boule longe la fenêtre, à demi cachée, sans toucher les textes
 const calme = () => CALME.matches;
 corps.classList.toggle('calme', calme());
-const vues = []; // ce qui se joue une fois, à l'arrivée
+// La vitesse de la boule : environ 15 degrés de regard par seconde, ce que l'œil suit sans la perdre. Elle part doucement, garde son allure, ralentit pour arriver.
+const VITE = () => TEL.matches ? 480 : 600;
+class Suivi extends Ressort { // un ressort qui ne dépasse jamais cette vitesse ; « echelle » dit combien de pixels vaut une unité
+  constructor(x, k, c, echelle, part = 1) { super(x, k, c); this.e = echelle; this.part = part; }
+  pas(dt) { const e = this.e() || 1, max = VITE() * this.part / e, acc = VITE() * this.part / .3 / e, n = Math.ceil(dt / .004), d = dt / n;
+    for (let i = 0; i < n; i++) { let dv = (this.k * (this.but - this.x) - this.c * this.v) * d; if (dv * this.v >= 0) dv = borne(dv, -acc * d, acc * d); this.v = borne(this.v + dv, -max, max); this.x += this.v * d; }
+    if (Math.abs(this.but - this.x) * e < .15 && Math.abs(this.v) * e < 3) { this.x = this.but; this.v = 0; } return this.x !== this.but || this.v !== 0; } }
 const aLaVue = (el, part, f) => { const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { o.disconnect(); f(); } }, { threshold: part }); o.observe(el); };
 
 /* ---- 1. La colline ---- */
 const energie = h => .3 + .7 * Math.exp(-(((h - 10.25) / 1.75) ** 2)) + .24 * Math.exp(-(((h - 15.9) / 1.7) ** 2));
 const H0 = 6.8, H1 = 19.8, VRAC = { courses: 7.3, oral: 9.3, banque: 11.4, rapport: 13.1, mails: 15.7, compta: 17.6 };
 const accueil = $('#demain'), terre = $('#terre'), sol = $('.sol'), astre = $('#astre'), ici = $('#ici'); let H, yPic, ampl;
-const leve = new Ressort(0, 170, 19), creux = new Ressort(0, 170, 19), place = new Ressort(10.25, 620, 40), vue = new Ressort(0, 170, 22), elan = new Ressort(0, 70, 9);
+const leve = new Ressort(0, 170, 19), creux = new Ressort(0, 170, 19), place = new Suivi(7.5, 60, 15.5, () => Math.max(pente(place.x - .12), pente(place.x), pente(place.x + .12))), vue = new Ressort(0, 170, 22);
 const items = TACHES.map(t => { const li = document.createElement('li'); li.innerHTML = `<time>${heure(t.debut)}</time><span>${t.nom}</span>`; if (t.dure) li.className = 'dure'; $('#taches').append(li);
   const part = document.createElementNS(SVG, 'path'); part.setAttribute('class', 'part' + (t.dure ? ' dure' : '')); terre.append(part);
   return { t, li, part, heure: li.firstChild, p: new Ressort(0, t.dure ? 90 : 120, t.dure ? 17 : 21), long: new Ressort(.25, 170, 26), larg: 0 }; });
 let heureVue = 10.25;
 const defile = () => calme() ? 0 : borne(scrollY / (H * .34), 0, 1);
 const crete = h => [(h - H0) / (H1 - H0) * W, yPic + (1 - (mel(.26, energie(h), leve.x) - creux.x * Math.exp(-(((h - heureVue) / .5) ** 2)))) * ampl];
+// le centre de la boule, posée sur la crête
+const centre = h => { const [x, y] = crete(h), [xa, ya] = crete(h - .05), [xb, yb] = crete(h + .05), n = Math.hypot(xb - xa, yb - ya) || 1, r = rayon + (TEL.matches ? 3 : 5); return [x + (yb - ya) / n * r, y - (xb - xa) / n * r]; };
+const pente = h => { const [xa, ya] = centre(h - .05), [xb, yb] = centre(h + .05); return Math.hypot(xb - xa, yb - ya) / .1; }; // pixels parcourus par heure, montée comprise
+// l'heure atteinte après une part t du chemin entre deux heures, à allure égale le long de la crête
+function longeCrete(a, b, t) { if (t <= 0) return a; if (t >= 1) return b; const n = 48, l = [0]; let p = centre(a); for (let i = 1; i <= n; i++) { const q = centre(mel(a, b, i / n)); l.push(l[i - 1] + Math.hypot(q[0] - p[0], q[1] - p[1])); p = q; } longCrete = l[n]; const but = t * l[n]; let i = 1; while (l[i] < but) i++; return mel(a, b, (i - 1 + (but - l[i - 1]) / (l[i] - l[i - 1] || 1)) / n); }
+let longCrete = 600;
 const trait = (a, b, n) => { let d = ''; for (let i = 0; i <= n; i++) { const [x, y] = crete(mel(a, b, i / n)); d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); } return d; };
 function dessineColline() {
   // défiler ramène la boule au tout début de demain, au bord gauche
-  const d = defile(); heureVue = mel(borne(place.x + elan.x, 7.5, 19), H0 + bordG() / W * (H1 - H0), lisse(d)); astre.firstChild.style.opacity = 1 - borne((d - .6) / .3, 0, 1);
+  const d = calme() ? 0 : Math.min(1, tete); heureVue = longeCrete(borne(place.x, 7.5, 19), H0 + bordG() / W * (H1 - H0), d); astre.firstChild.style.opacity = 1 - borne((d - .6) / .3, 0, 1);
   sol.setAttribute('d', trait(H0, H1, 110) + `L${W + 9} ${H + 9}L-9 ${H + 9}Z`);
   for (const m of items) { const h = mel(VRAC[m.t.id], m.t.debut, m.p.x), f = h + m.long.x;
     m.part.setAttribute('d', trait(h + .06, f - .06, 26)); m.part.style.strokeWidth = TEL.matches ? 9 : 12;
     if (!TEL.matches) { const x = crete(h)[0]; let y = 0; for (let i = 0; i <= 8; i++) y = Math.max(y, crete(h + i / 8 * m.larg / W * (H1 - H0))[1]); m.li.style.transform = `translate(${Math.min(x, W - m.larg - 18).toFixed(1)}px,${(y + 20).toFixed(1)}px)`; }
     m.heure.style.opacity = borne(m.p.x * 3 - 2, 0, 1); }
-  const [x, y] = crete(heureVue), [xa, ya] = crete(heureVue - .05), [xb, yb] = crete(heureVue + .05), n = Math.hypot(xb - xa, yb - ya) || 1, r = rayon + (TEL.matches ? 3 : 5);
-  astre.style.transform = `translate(${(x + (yb - ya) / n * r).toFixed(1)}px,${(y - (xb - xa) / n * r).toFixed(1)}px) scale(${Math.max(.01, vue.x).toFixed(3)})`;
+  const [x, y] = centre(heureVue);
+  astre.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${Math.max(.01, vue.x).toFixed(3)})`;
   dire(); filer();
 }
 let dernier = '';
-function dire() { astre.firstChild.textContent = heure(Math.round(heureVue * 12) / 12); const h = Math.round(borne(place.x + elan.x, 7.5, 19) * 12) / 12, m = items.find(m => h >= m.t.debut - .01 && h < m.t.debut + m.t.min / 60 && !rentrees.has(m.t.id)); const cle = h + (m ? m.t.id : ''); if (cle === dernier) return; dernier = cle;
+function dire() { astre.firstChild.textContent = heure(Math.round(heureVue * 12) / 12); const h = Math.round(borne(place.x, 7.5, 19) * 12) / 12, m = items.find(m => h >= m.t.debut - .01 && h < m.t.debut + m.t.min / 60 && !rentrees.has(m.t.id)); const cle = h + (m ? m.t.id : ''); if (cle === dernier) return; dernier = cle;
   astre.setAttribute('aria-valuenow', h.toFixed(2)); astre.setAttribute('aria-valuetext', `${heure(h)}, ${m ? m.t.nom : 'temps libre'}`);
   items.forEach(i => i.li.classList.toggle('ici', i === m)); ici.firstChild.textContent = m ? `${heure(m.t.debut)}, ${duree(m.t.min)}` : heure(h); ici.lastChild.textContent = m ? m.t.nom : 'Temps libre'; }
-const colline = boucle(dt => { let b = false; for (const r of [leve, creux, place, vue, elan, ...items.flatMap(m => [m.p, m.long])]) b = r.pas(dt) || b; dessineColline(); return b; });
+const colline = boucle(dt => { let b = false; for (const r of [leve, creux, place, vue, ...items.flatMap(m => [m.p, m.long])]) b = r.pas(dt) || b; dessineColline(); return b; });
 const lireH = e => H0 + e.clientX / W * (H1 - H0);
 let prise = false, ecartH = 0;
-astre.addEventListener('pointerdown', e => { if (e.button) return; prise = true; place.pose(heureVue); elan.pose(0); ecartH = lireH(e) - place.x; astre.setPointerCapture(e.pointerId); corps.classList.add('suit'); creux.but = calme() ? 0 : .035; colline(); });
+astre.addEventListener('pointerdown', e => { if (e.button) return; prise = true; place.pose(heureVue); ecartH = lireH(e) - place.x; astre.setPointerCapture(e.pointerId); corps.classList.add('suit'); creux.but = calme() ? 0 : .035; colline(); });
 astre.addEventListener('pointermove', e => { if (prise) { place.pose(borne(lireH(e) - ecartH, 7.5, 19)); colline(); } });
 ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => astre.addEventListener(n, () => { if (prise) { prise = false; creux.but = 0; colline(); } }));
 $('#surface').addEventListener('click', e => { const h = borne(lireH(e), 7.5, 19); if (e.pageY > crete(h)[1] - 24) { corps.classList.add('suit'); place.but = h; if (calme()) place.pose(h); colline(); } });
@@ -351,14 +368,26 @@ function lirePhrase(texte) { const marques = []; let jour = null, h = null, prio
   return { titre: titre.replace(/\s+/g, ' ').replace(/^[\s,;-]+|[\s,;-]+$/g, ''), jour, h, prio, marques }; }
 const dite = $('#dite'), miroir = $('.miroir'), rangee = $('#rangee'), larg3 = new Ressort(0, 300, 26);
 const etire = boucle(dt => { const b = larg3.pas(dt); rangee.style.width = larg3.x + 'px'; filer(); return b; });
-function ecrire(net) { const v = dite.value.replace(/\n/g, ' '); if (v !== dite.value) dite.value = v; const r = lirePhrase(v); miroir.textContent = ''; let i = 0;
-  for (const [a, b] of r.marques) { miroir.append(v.slice(i, a)); const k = document.createElement('mark'); k.textContent = v.slice(a, b); miroir.append(k); i = b; } miroir.append(v.slice(i), document.createElement('u'), '\u200b');
-  const [t, n, s] = rangee.children; t.textContent = r.h === null ? 'Heure ?' : heure(r.h); n.textContent = r.titre || 'Ta tâche'; s.textContent = `${r.jour ? r.jour.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/ 1 /, ' 1er ') : 'quel jour ?'}, priorité ${r.prio}`;
+// nbLu : ce que la boule a déjà écrit. Le reste garde sa place, invisible, pour que rien ne bouge autour.
+let nbLu = Infinity, lu = {}, lignes = [], corpsP = 100;
+const tombe = el => el.animate([{ transform: 'translateY(-70%)' }, { transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.23,1,.32,1)' });
+function ecrire(net) { const tout = dite.value.replace(/\n/g, ' '); if (tout !== dite.value) dite.value = tout; const v = tout.slice(0, nbLu), r = lirePhrase(v); miroir.textContent = ''; let i = 0;
+  for (const [a, b] of r.marques) { miroir.append(v.slice(i, a)); const k = document.createElement('mark'); k.textContent = v.slice(a, b); miroir.append(k); i = b; } miroir.append(v.slice(i)); const trait = document.createElement('u');
+  // tant que la boule écrit, c'est elle le curseur ; un curseur posé au milieu d'un mot le couperait en deux
+  if (v.length < tout.length) { const k = document.createElement('span'); k.textContent = tout.slice(v.length); miroir.append(k); if (!v && lignes[0]) { trait.style.cssText = `position:absolute;margin:0;left:${lignes[0].x0}px;top:${lignes[0].y - corpsP * .41}px`; miroir.append(trait); } } else miroir.append(trait, '\u200b');
+  rangee.setAttribute('aria-live', nbLu === Infinity ? 'polite' : 'off'); // la démonstration ne se lit pas lettre à lettre
+  const [t, n, s] = rangee.children, jour = r.jour ? +r.jour : null; t.textContent = r.h === null ? 'Heure ?' : heure(r.h); n.textContent = r.titre || 'Ta tâche'; s.textContent = `${r.jour ? r.jour.toLocaleDateString('fr-FR', { weekday: TEL.matches ? 'short' : 'long', day: 'numeric', month: 'long' }).replace(/ 1 /, ' 1er ') : 'quel jour ?'}, priorité ${r.prio}`;
+  // un mot compris tombe dans sa case
+  if (!net && !calme()) { if (r.h !== lu.h) tombe(t); if (jour !== lu.jour || r.prio !== lu.prio) tombe(s); } lu = { h: r.h, jour, prio: r.prio };
   // plus la phrase est complète, plus la tâche sort du bord
-  const plein = W - (TEL.matches ? 12 : W * .036); rangee.style.width = 'max-content'; const mini = Math.min(plein, rangee.offsetWidth + 10); larg3.but = Math.max(mini, plein * (.56 + (r.jour ? .2 : 0) + (r.h === null ? 0 : .2) + (r.titre ? .04 : 0))); if (net || calme()) larg3.pose(larg3.but); rangee.style.width = larg3.x + 'px'; etire(); }
-dite.addEventListener('input', () => ecrire()); dite.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); });
-const PHRASE = dite.value; let frappe = 0;
-dite.addEventListener('focus', () => { if (frappe) { clearInterval(frappe); frappe = 0; dite.value = PHRASE; ecrire(); } });
+  const plein = W - (TEL.matches ? 12 : W * .036); rangee.style.width = 'max-content'; const mini = Math.min(plein, rangee.offsetWidth + (TEL.matches ? 40 : 10)); larg3.but = Math.max(mini, plein * (.56 + (r.jour ? .2 : 0) + (r.h === null ? 0 : .2) + (r.titre ? .04 : 0))); if (net || calme()) larg3.pose(larg3.but); rangee.style.width = larg3.x + 'px'; etire(); }
+dite.addEventListener('input', () => { rendsLaMain(); ecrire(); }); dite.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); });
+const PHRASE = dite.value;
+dite.addEventListener('focus', () => rendsLaMain());
+// la place de chaque lettre, ligne par ligne, mesurée une fois
+function mesurePhrase() { const garde = nbLu; nbLu = 0; lignes = []; ecrire(true); nbLu = garde; corpsP = parseFloat(getComputedStyle(miroir).fontSize); const c = miroir.getBoundingClientRect(), nd = miroir.querySelector('span')?.firstChild; lignes = []; if (!nd) return;
+  const g = document.createRange(); for (let n = 0; n < nd.length; n++) { g.setStart(nd, n); g.setEnd(nd, n + 1); const q = [...g.getClientRects()].at(-1); if (!q || !q.width) { lignes.at(-1)?.l.push([n + 1, lignes.at(-1).x1]); continue; } let l = lignes.at(-1); if (!l || q.top - l.haut > corpsP * .4) lignes.push(l = { haut: q.top, x0: q.left - c.left, x1: 0, l: [] }); l.x1 = q.right - c.left; l.l.push([n + 1, l.x1]); }
+  const t = document.createElement('u'); miroir.prepend(t); const u = t.getBoundingClientRect(), dy = u.top + u.height / 2 - lignes[0].haut; t.remove(); lignes.forEach(l => l.y = l.haut - c.top + dy); ecrire(true); }
 // au premier toucher, l'exemple est sélectionné : ce qu'on tape le remplace
 dite.addEventListener('click', () => { if (dite.value === PHRASE) dite.select(); }); dite.addEventListener('focus', () => { if (dite.value === PHRASE) dite.select(); });
 
@@ -366,24 +395,36 @@ dite.addEventListener('click', () => { if (dite.value === PHRASE) dite.select();
 // Modèle « examen » de l'app ; « +1 semaine » et « Plus doux » viennent de GoalReverse, simulés ici
 const ETAPES = [ { nom: 'Diagnostic et plan', sem: 1, haut: .17, taches: ['Lister tous les chapitres', 'Faire un premier test blanc', 'Poser le calendrier de révision'] }, { nom: 'Fondations', sem: 2, haut: .29, taches: ['Écrire les fiches des chapitres 1 à 5', 'Refaire les exercices corrigés', 'Réciter sans les notes'] },
   { nom: 'Approfondissement', sem: 3, haut: .43, taches: ['Faire les annales des trois dernières années', 'Corriger les erreurs qui reviennent', 'Réviser en groupe'] }, { nom: 'Intensif et simulations', sem: 2, haut: .72, taches: ['Faire deux simulations chronométrées par semaine', "Revoir les fiches d'erreurs", 'Relire légèrement, trois jours avant'] } ];
-const scene = $('.scene'), marches = $('#marches'), grimpe = $('#grimpe'); let etape = 0, enPlus = false, douce = false, monteP = 1;
-const blocs = ETAPES.map((e, i) => { const b = document.createElement('button'); b.type = 'button'; b.tabIndex = -1; marches.append(b); b.onclick = () => vaEtape(i); return { b, a: new Ressort(0, 240, 21), l: new Ressort(0, 240, 21), h: new Ressort(0, 240, 21) }; });
-const gx = new Ressort(0, 300, 26), gy = new Ressort(0, 300, 18); let grimpeTenue = false;
+const sousSol = $('.etape'), scene = $('.scene'), marches = $('#marches'), grimpe = $('#grimpe'); let etape = 0, posee = 0, survol = -1, enPlus = false, douce = false, monteP = 1;
+const blocs = ETAPES.map((e, i) => { const b = document.createElement('button'); b.type = 'button'; b.tabIndex = -1; marches.append(b); b.onclick = () => vaEtape(i); b.onpointerdown = () => { blocs[i].h.v -= .22; monteM(); }; b.onpointerenter = e => { if (e.pointerType === 'mouse' && !calme()) { survol = i; hauteurs(); monteM(); } }; b.onpointerleave = () => { if (survol === i) { survol = -1; hauteurs(); monteM(); } }; return { b, a: new Ressort(0, 240, 21), l: new Ressort(0, 240, 21), h: new Ressort(0, 240, 21) }; });
+const gx = new Suivi(0, 60, 15.5, () => 1), gy = new Suivi(0, 220, 28, () => 1), le = new Suivi(0, 60, 15.5, () => 1); choc = new Ressort(0, 240, 15); let saut = null; let grimpeTenue = false;
 const hautDe = i => blocs[i].h.x * lisse(borne(monteP * 1.75 - i * .25, 0, 1));
 const sousBoule = () => { const x = gx.x / W; for (let i = 3; i > 0; i--) if (x >= blocs[i].a.x) return i; return 0; };
+// la boule monte sur la marche avant de la toucher, au lieu d'entrer dedans
+const appui = () => { let h = 0; for (let i = 0; i < 4; i++) { const g = blocs[i].a.x * W, d = g + blocs[i].l.x * W; if (gx.x + rayon * .9 > g && gx.x - rayon * .9 < d) h = Math.max(h, hautDe(i)); } return h; };
+// Elle se pose : la marche s'enfonce sous son poids, le sol suit, et c'est là que le programme de la semaine change.
+function contact(j, force = 1) { if (j !== posee) { posee = j; texteEtape(); } if (!calme()) { blocs[j].h.v -= .62 * force; choc.v += 300 * force; } monteM(); }
+// d'une marche à l'autre, elle saute en suivant une courbe ; « le » mesure le chemin déjà fait
+function sauter(i, part) { const hs = scene.offsetHeight, pts = [[gx.x, gy.x]], poses = [], sens = Math.sign(i - sousBoule()); for (let j = sousBoule() + sens; j !== i + sens; j += sens) { const de = pts.at(-1), vers = [(blocs[j].a.x + blocs[j].l.x / 2) * W, hautDe(j) * hs], h = Math.abs(vers[1] - de[1]) * .65 + 6; for (let t = 1; t <= 14; t++) pts.push([mel(de[0], vers[0], t / 14), mel(de[1], vers[1], t / 14) + 4 * h * (t / 14) * (1 - t / 14)]); poses.push([pts.length - 1, j]); }
+  let L = 0; for (let n = 1; n < pts.length; n++) { L += Math.hypot(pts[n][0] - pts[n - 1][0], pts[n][1] - pts[n - 1][1]); if (poses[0] && poses.find(q => q[0] === n)) poses.find(q => q[0] === n)[0] = -L; } const v = saut ? le.v : 0; le.pose(0); le.but = L; le.v = v; le.part = part; saut = { pts, L, de: 0, poses: poses.map(([l, j]) => [-l, j]) }; gx.but = pts.at(-1)[0]; monteM(); }
 function dessineMarches() { const hs = scene.offsetHeight, r = scene.getBoundingClientRect(); monteP = calme() ? 1 : borne((V - r.top) / (Math.min(hs, V) * .95), 0, 1);
-  blocs.forEach((k, i) => { k.b.style.left = k.a.x * 100 + '%'; k.b.style.width = `calc(${k.l.x * 100}% + 1px)`; k.b.style.height = hautDe(i) * 100 + '%'; });
-  const i = sousBoule(); gy.but = hautDe(i) * hs; if (monteP < 1 || calme()) gy.pose(gy.but); grimpe.style.transform = `translate(${gx.x.toFixed(1)}px,${(hs - gy.x - rayon).toFixed(1)}px)`; filer(); }
-const monteM = boucle(dt => { let b = false; for (const k of blocs) for (const r of [k.a, k.l, k.h]) b = r.pas(dt) || b; if (!grimpeTenue) b = gx.pas(dt) || b; b = gy.pas(dt) || b; dessineMarches(); return b; });
+  blocs.forEach((k, i) => { k.b.style.left = k.a.x * 100 + '%'; k.b.style.width = `calc(${k.l.x * 100}% + 1px)`; k.b.style.height = hautDe(i) * 100 + '%'; k.b.classList.toggle('sous', i === posee); }); sousSol.style.transform = choc.x ? `translateY(${choc.x.toFixed(2)}px)` : '';
+  if (!saut) { gy.but = appui() * hs; if (monteP < 1 || calme() || (!grimpeTenue && Math.abs(gx.v) < 60 && Math.abs(gy.but - gy.x) < 30)) gy.pose(gy.but); } /* posée, elle suit sa marche */ grimpe.style.transform = `translate(${gx.x.toFixed(1)}px,${(hs - gy.x - rayon).toFixed(1)}px)`; filer(); }
+const monteM = boucle(dt => { let b = false; for (const k of blocs) for (const r of [k.a, k.l, k.h]) b = r.pas(dt) || b; b = choc.pas(dt) || b; if (saut) { // lente en haut de l'arc, plus vive en retombant ; à chaque marche elle s'appuie un instant avant de repartir
+    const fin = saut.poses[0][0], u = borne((le.x - saut.de) / (fin - saut.de), 0, 1), v = VITE() * le.part, veut = v * mel(.62, 1.1, Math.abs(2 * u - 1) ** 1.4); le.v += borne(veut - le.v, -v / .12 * dt, v / .16 * dt); le.x = Math.min(fin, le.x + le.v * dt);
+    const [x, y] = lelong(saut.pts, le.x / saut.L), but = gx.but; gx.pose(x); gx.but = but; gy.pose(y); if (le.x >= fin) { const [, k] = saut.poses.shift(); saut.de = fin; le.v *= .25; if (!saut.poses.length) saut = null; contact(k, saut ? .5 : 1); } b = true; } else { if (!grimpeTenue) b = gx.pas(dt) || b; b = gy.pas(dt) || b; } dessineMarches(); return b; });
 function plan(net) { const sem = ETAPES.map((e, i) => e.sem + (enPlus && i === 2 ? 1 : 0)), tot = sem.reduce((a, b) => a + b); let d = 0;
-  ETAPES.forEach((e, i) => { const k = blocs[i], deb = d + 1, f = d + sem[i]; if (TEL.matches) { const u = [.24, .24, .28, .24]; k.a.but = u.slice(0, i).reduce((a, b) => a + b, 0); k.l.but = u[i]; k.h.but = [.12, .2, .28, .4][i] * (douce ? .8 : 1) + (douce ? .03 : 0); } else { k.a.but = d / tot; k.l.but = sem[i] / tot; k.h.but = douce ? .15 + (e.haut - .17) * .62 : e.haut; }
-    k.nom = sem[i] === 1 ? `Semaine ${deb}` : `Semaines ${deb} à ${f}`; k.b.textContent = TEL.matches ? (sem[i] === 1 ? `S${deb}` : `S${deb} à ${f}`) : k.nom; k.b.setAttribute('aria-label', `${k.nom}, ${e.nom}`); d = f; if (net || calme()) [k.a, k.l, k.h].forEach(r => r.pose(r.but)); });
-  gx.but = (blocs[etape].a.but + blocs[etape].l.but * .5) * W; if (net || calme()) gx.pose(gx.but); texteEtape(); net ? dessineMarches() : monteM(); }
-function texteEtape() { const e = ETAPES[etape]; $('#quoi').textContent = e.nom; $('#afaire').replaceChildren(...e.taches.slice(0, douce ? 2 : 3).map(x => Object.assign(document.createElement('li'), { textContent: x }))); grimpe.setAttribute('aria-valuenow', etape + 1); grimpe.setAttribute('aria-valuetext', `${blocs[etape].nom}, ${e.nom}`); }
+  ETAPES.forEach((e, i) => { const k = blocs[i], deb = d + 1, f = d + sem[i]; if (TEL.matches) { const u = [.24, .24, .28, .24]; k.a.but = u.slice(0, i).reduce((a, b) => a + b, 0); k.l.but = u[i]; k.ht = [.12, .2, .28, .4][i] * (douce ? .8 : 1) + (douce ? .03 : 0); } else { k.a.but = d / tot; k.l.but = sem[i] / tot; k.ht = douce ? .15 + (e.haut - .17) * .62 : e.haut; }
+    k.nom = sem[i] === 1 ? `Semaine ${deb}` : `Semaines ${deb} à ${f}`; k.b.textContent = TEL.matches ? (sem[i] === 1 ? `S${deb}` : `S${deb} à ${f}`) : k.nom; k.b.setAttribute('aria-label', `${k.nom}, ${e.nom}`); d = f; hauteurs(); if (net || calme()) [k.a, k.l, k.h].forEach(r => r.pose(r.but)); });
+  gx.but = (blocs[etape].a.but + blocs[etape].l.but * .5) * W; if (net || calme()) { gx.pose(gx.but); posee = etape; } texteEtape(); if (net) dessineMarches(); else if (!calme() && saut && saut.poses[0][1] === etape) { saut.poses.length = 1; monteM(); } // elle se pose là où elle allait passer
+  else if (!calme() && sousBoule() !== etape) sauter(etape, touche4 ? 1.3 : 1); else { saut = null; if (posee !== etape) contact(etape); monteM(); } }
+// la marche survolée se soulève un peu : elle est prête à recevoir la boule
+function hauteurs() { blocs.forEach((k, i) => k.h.but = k.ht + (i === survol && i !== etape ? .014 : 0)); }
+function texteEtape() { const e = ETAPES[posee]; $('#afaire').setAttribute('aria-live', posee === etape && touche4 ? 'polite' : 'off'); $('#quoi').textContent = e.nom; $('#afaire').replaceChildren(...e.taches.slice(0, douce ? 2 : 3).map(x => Object.assign(document.createElement('li'), { textContent: x }))); grimpe.setAttribute('aria-valuenow', etape + 1); grimpe.setAttribute('aria-valuetext', `${blocs[etape].nom}, ${ETAPES[etape].nom}`); }
 function vaEtape(i) { etape = borne(i, 0, 3); touche4 = true; plan(); }
 let gd = 0, touche4 = false;
-grimpe.addEventListener('pointerdown', e => { if (e.button) return; grimpeTenue = touche4 = true; gd = e.clientX - gx.x; grimpe.setPointerCapture(e.pointerId); });
-grimpe.addEventListener('pointermove', e => { if (!grimpeTenue) return; gx.x = borne(e.clientX - gd, rayon, W - rayon); gx.v = 0; const i = sousBoule(); if (i !== etape) { etape = i; texteEtape(); } monteM(); });
+grimpe.addEventListener('pointerdown', e => { if (e.button) return; grimpeTenue = touche4 = true; saut = null; gd = e.clientX - gx.x; grimpe.setPointerCapture(e.pointerId); });
+grimpe.addEventListener('pointermove', e => { if (!grimpeTenue) return; gx.but = gx.x = borne(e.clientX - gd, rayon, W - rayon); gx.v = 0; const i = sousBoule(); if (i !== etape) { etape = i; contact(i); } monteM(); });
 ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => grimpe.addEventListener(n, () => { if (grimpeTenue) { grimpeTenue = false; plan(); } }));
 grimpe.addEventListener('keydown', e => { const d = fleche(e); if (d) { e.preventDefault(); vaEtape(etape + d); } });
 $('#semaine').onclick = e => { enPlus = !enPlus; e.currentTarget.setAttribute('aria-pressed', enPlus); plan(); };
@@ -391,66 +432,141 @@ $('#doux').onclick = e => { douce = !douce; e.currentTarget.setAttribute('aria-p
 
 /* ---- 5. Le ton : mêmes phrases que l'app ---- */
 const VOIX = ['Pas de panique, on les replanifie ensemble ?', 'Allez, on attaque, je te trouve des créneaux.', 'Recommandation : replanification immédiate.'];
-const rail = $('.rail'), pouce = $('#pouce'), tons = $$('.curseur button'), voix = $('#voix'), tx = new Ressort(0, 300, 22), tv = new Ressort(0, 300, 26); let ton = 0, touche5 = false, pt = false, pd = 0;
+const rail = $('.rail'), pouce = $('#pouce'), tons = $$('.curseur button'), voix = $('#voix'), tx = new Suivi(0, 90, 19, () => 1), tv = new Ressort(0, 300, 26); let ton = 0, vise = 0, touche5 = false, pt = false, pd = 0;
 const arret = i => rail.offsetWidth * (i + .5) / 3;
-const glisse5 = boucle(dt => { let b = pt ? true : tx.pas(dt); b = tv.pas(dt) || b; pouce.style.transform = `translateX(${tx.x.toFixed(1)}px)`; voix.style.transform = tv.x ? `translateY(${(tv.x * 10).toFixed(2)}px)` : ''; voix.style.opacity = 1 - Math.min(1, Math.abs(tv.x)); filer(); return b && !(pt && !tv.x && !tv.v); });
+const glisse5 = boucle(dt => { let b = pt ? true : tx.pas(dt); if (!pt && vise !== ton && proche() === vise) parle(vise); b = tv.pas(dt) || b; pouce.style.transform = `translateX(${tx.x.toFixed(1)}px)`; voix.style.transform = tv.x ? `translateY(${(tv.x * 10).toFixed(2)}px)` : ''; voix.style.opacity = 1 - Math.min(1, Math.abs(tv.x)); filer(); return b && !(pt && !tv.x && !tv.v); });
 function parle(i, net) { tons.forEach((t, n) => { t.setAttribute('aria-checked', n === i); t.tabIndex = n === i ? 0 : -1; }); if (i !== ton || net) { voix.textContent = VOIX[i]; if (!net && !calme()) { tv.x = 1; tv.but = 0; } } ton = i; }
-function vaTon(i, net) { parle(i, net); tx.but = arret(i); if (net || calme()) tx.pose(tx.but); glisse5(); }
+function vaTon(i, net) { vise = i; if (net || calme()) parle(i, net); else tons.forEach((t, n) => { t.setAttribute('aria-checked', n === i); t.tabIndex = n === i ? 0 : -1; }); tx.but = arret(i); if (net || calme()) tx.pose(tx.but); glisse5(); }
 tons.forEach((b, i) => { b.onclick = () => { touche5 = true; vaTon(i); }; b.onkeydown = e => { const d = fleche(e); if (d) { e.preventDefault(); touche5 = true; const n = (i + d + 3) % 3; vaTon(n); tons[n].focus(); } }; });
 const proche = () => borne(Math.floor(tx.x / rail.offsetWidth * 3), 0, 2);
 rail.addEventListener('click', e => { if (e.target === rail) { touche5 = true; vaTon(borne(Math.floor((e.clientX - rail.getBoundingClientRect().left) / rail.offsetWidth * 3), 0, 2)); } });
 pouce.addEventListener('pointerdown', e => { if (e.button) return; pt = touche5 = true; pd = e.clientX - tx.x; pouce.setPointerCapture(e.pointerId); });
-pouce.addEventListener('pointermove', e => { if (!pt) return; tx.pose(borne(e.clientX - pd, rayon + 6, rail.offsetWidth - rayon - 6)); const i = proche(); if (i !== ton) parle(i); glisse5(); });
+pouce.addEventListener('pointermove', e => { if (!pt) return; tx.pose(borne(e.clientX - pd, rayon + 6, rail.offsetWidth - rayon - 6)); const i = proche(); if (i !== ton) { vise = i; parle(i); } glisse5(); });
 ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => pouce.addEventListener(n, () => { if (pt) { pt = false; vaTon(proche()); } }));
 
 /* ---- Le fil ---- */
 // La boule voyage, l'objet reste. Elle arrive par un bord, le cuivre remplit l'objet depuis ce point, puis il s'y retire.
 const fil = $('#fil'), REPOS = { barre: '#3355C0', nuit: '#1A2F78' };
-const ancres = [{ el: astre, rond: 1 }, { el: tiroirs.find(l => l.t.dure).b, bord: bordG, repos: REPOS.barre }, { el: rangee, bord: bordG, repos: REPOS.nuit }, { el: grimpe, rond: 1 }, { el: pouce, rond: 1, repos: REPOS.barre }, { el: $('.finir'), bord: bordD, repos: REPOS.barre }];
+// Deux passages se jouent une fois, en entier : elle écrit la phrase, puis elle pose le point de « Gratuit ». Ensuite elle longe le bord.
+let ecrit = false, peint = false;
+const champ = $('.champ'), titre6 = $('#t6'), finir = $('.finir');
+const ancres = [{ nom: 'colline', el: astre, rond: 1 }, { nom: 'barre', el: tiroirs.find(l => l.t.dure).b, bord: bordG, repos: REPOS.barre }, { nom: 'phrase', el: champ, rond: 1, vide: 1, ou: r => ({ x: ecrit || !lignes[0] ? bordG() : r.left + lignes[0].x0, y: r.top + scrollY + (lignes[0]?.y || 60) }) },
+  { nom: 'rangee', el: rangee, bord: () => ecrit ? bordG() : chuteP(), repos: REPOS.nuit }, { nom: 'marches', el: grimpe, rond: 1 }, { nom: 'ton', el: pouce, rond: 1, repos: REPOS.barre },
+  { nom: 'point', el: titre6, rond: 1, vide: 1, ou: () => peint ? { x: bordD(), y: mot().y } : mot() }, { nom: 'finir', el: finir, bord: () => peint ? bordD() : chuteM(), repos: REPOS.barre }];
+const ICI = Object.fromEntries(ancres.map((a, i) => [a.nom, i])), gare = nom => ICI[nom] + 1; // gare : la valeur du voyage quand la boule est arrivée là
+const chuteP = () => { const l = lignes.at(-1); return l ? Math.min(champ.getBoundingClientRect().left + l.x1, W * .56 - rayon * 1.3) : bordG(); };
+// le mot : centre du point, pied du « i », épaisseur, et la plus longue distance à couvrir
+const motB = $$('.mot'), tigeI = $$('.i s'), pointI = $$('.i b'), iMot = $('.i'); let corpsM = 500;
+function mot() { const r = titre6.getBoundingClientRect(), q = iMot.getBoundingClientRect(), x = q.left + q.width / 2, h = r.top + scrollY; return { x, y: h + .11 * corpsM, pied: h + .758 * corpsM, gauche: r.left, haut: h, rp: .079 * corpsM, rb: Math.min(rayon, .066 * corpsM), loin: Math.hypot(x - r.left, .7 * corpsM) + 4 }; }
+const chuteM = () => { const r = finir.getBoundingClientRect(); return borne(mot().x, r.left + rayon, r.right - rayon); };
 let pret = false, prevu = false;
+// Le voyage entier tient en un nombre : de 0 à 1 la descente de la colline, puis une unité par passage.
+// Le défilement dit où aller (cap) ; la boule (tete) y va à son allure.
+let tete = 0, cap = 0, allure = 0, yAvant = 0, elanPage = 0, lieu = null, montre4 = false, montre5 = false;
 // un seul calcul par image, même si plusieurs objets bougent ensemble
-function filer() { if (!pret || prevu || calme()) return; prevu = true; queueMicrotask(() => { prevu = false; tisser(); }); }
-function chemin(i, b) { const A = b[i], B = b[i + 1], G = bordG(), D = bordD();
-  if (i < 2) return [[A.x, A.y], [G, A.y], [G, B.y]];
-  if (i === 4) return [[A.x, A.y], [D, A.y], [D, B.y]];
+function filer() { if (!pret || prevu || calme()) return; prevu = true; queueMicrotask(() => { prevu = false; relever(); tisser(); if (tete !== cap) suivre(); }); }
+function chemin(i, b) { const A = b[i], B = b[i + 1], G = bordG(), D = bordD(), vers = ancres[i + 1].nom;
+  if (vers === 'barre') return [[A.x, A.y], [G, A.y], [G, B.y]];
+  if (vers === 'phrase') return [[G, A.y], [G, B.y], [B.x, B.y]];
+  if (vers === 'rangee') { if (ecrit || !lignes[0]) return [[G, A.y], [G, B.y]];
+    // d'un bout à l'autre de chaque ligne, puis elle tombe dans la case ; le retour à la ligne ne compte pas
+    const c = champ.getBoundingClientRect(), p = [], l = []; for (const q of lignes) { if (p.length) l.push(1); p.push([c.left + q.x0, c.top + scrollY + q.y], [c.left + q.x1 + corpsP * .06, c.top + scrollY + q.y]); l.push(q.x1 - q.x0 + corpsP * .06); }
+    p.texte = l.reduce((a, b) => a + b); p.push([chuteP(), B.y]); l.push(Math.max(40, B.y - p.at(-2)[1])); p.l = l; return p; }
+  if (vers === 'point') { if (peint) return [[A.x, A.y], [D, A.y], [D, B.y]];
+    // par le bord, au-dessus du dernier « t », puis elle se laisse tomber à la place du point
+    const m = mot(), y = m.y - .045 * corpsM - rayon - 8, x1 = m.x + rayon * 1.6, p = [[A.x, A.y], [D, A.y], [D, y], [x1, y]]; for (let t = 1; t <= 8; t++) { const a = t / 8 * Math.PI / 2; p.push([x1 - (x1 - m.x) * Math.sin(a), y + (m.y - y) * (1 - Math.cos(a))]); } return p; }
+  if (vers === 'finir') { if (peint) return [[D, A.y], [D, B.y]]; const m = mot(), v = VITE(), p = [[m.x, m.y], [m.x, m.y], [m.x, m.y], [m.x, m.pied - m.rb], [chuteM(), B.y]];
+    // le cuivre gagne le mot, s'arrête un instant, redescend vers le pied du « i », puis la boule tombe
+    p.l = [Math.max(m.loin, v * .95), v * .28, Math.max(m.loin / 1.45, v * .7), Math.max(40, B.y - m.pied + m.rb)]; p.scene = p.l[0] + p.l[1] + p.l[2]; return p; }
   // elle entre et sort des marches par la semaine 1, en sautant les semaines une à une
-  const hs = scene.offsetHeight, haut = scene.getBoundingClientRect().top + scrollY, pos = j => [(blocs[j].a.x + blocs[j].l.x / 2) * W, haut + hs - hautDe(j) * hs - rayon], ici = sousBoule(), base = pos(0), pts = [ici ? base : i === 2 ? [B.x, B.y] : [A.x, A.y]];
-  for (let j = 1; j <= ici; j++) { const de = pts.at(-1), vers = j === ici ? (i === 2 ? [B.x, B.y] : [A.x, A.y]) : pos(j), saut = Math.abs(vers[1] - de[1]) * .5 + 3; for (let t = 1; t <= 10; t++) pts.push([mel(de[0], vers[0], t / 10), mel(de[1], vers[1], t / 10) - 4 * saut * (t / 10) * (1 - t / 10)]); }
-  return i === 2 ? [[G, A.y], [G, base[1]], ...pts] : [...pts.reverse(), [G, base[1]], [G, B.y], [B.x, B.y]]; }
-function lelong(pts, e) { let L = 0; const l = pts.slice(1).map((q, n) => { const d = Math.hypot(q[0] - pts[n][0], q[1] - pts[n][1]); L += d; return d; }); let r = e * L; for (let n = 0; n < l.length; n++) { if (r <= l[n] || n === l.length - 1) { const t = l[n] ? Math.min(1, r / l[n]) : 1; return [mel(pts[n][0], pts[n + 1][0], t), mel(pts[n][1], pts[n + 1][1], t)]; } r -= l[n]; } }
-function remplir(a, r, f) { const cle = f >= 1 ? 1 : f <= 0 ? 0 : +f.toFixed(3) + '|' + Math.round(r.left) + '|' + Math.round(r.width); if (a.cle === cle) return; a.cle = cle; const rep = a.repos || 'transparent';
+  const hs = scene.offsetHeight, haut = scene.getBoundingClientRect().top + scrollY, pos = j => [(blocs[j].a.x + blocs[j].l.x / 2) * W, haut + hs - hautDe(j) * hs - rayon], ici = sousBoule(), base = pos(0), pts = [ici ? base : vers === 'marches' ? [B.x, B.y] : [A.x, A.y]];
+  for (let j = 1; j <= ici; j++) { const de = pts.at(-1), la = j === ici ? (vers === 'marches' ? [B.x, B.y] : [A.x, A.y]) : pos(j), saut = Math.abs(la[1] - de[1]) * .5 + 3; for (let t = 1; t <= 10; t++) pts.push([mel(de[0], la[0], t / 10), mel(de[1], la[1], t / 10) - 4 * saut * (t / 10) * (1 - t / 10)]); }
+  return vers === 'marches' ? [[G, A.y], [G, base[1]], ...pts] : [...pts.reverse(), [G, base[1]], [G, B.y], [B.x, B.y]]; }
+function lelong(pts, e) { let L = 0; const l = pts.slice(1).map((q, n) => { const d = pts.l ? pts.l[n] : Math.hypot(q[0] - pts[n][0], q[1] - pts[n][1]); L += d; return d; }); let r = e * L; for (let n = 0; n < l.length; n++) { if (r <= l[n] || n === l.length - 1) { const t = l[n] ? Math.min(1, r / l[n]) : 1; return [mel(pts[n][0], pts[n + 1][0], t), mel(pts[n][1], pts[n + 1][1], t)]; } r -= l[n]; } }
+function remplir(a, r, f) { if (a.vide) return; const cle = f >= 1 ? 1 : f <= 0 ? 0 : +f.toFixed(3) + '|' + Math.round(r.left) + '|' + Math.round(r.width); if (a.cle === cle) return; a.cle = cle; const rep = a.repos || 'transparent';
   if (f >= 1 || f <= 0) { a.el.style.background = f >= 1 ? '#C4531C' : rep; return; }
   const x = a.bord() - r.left, y = r.height / 2, loin = Math.hypot(Math.max(x, r.width - x), y), R = mel(rayon, loin + 2, lisse(f)); a.el.style.background = `radial-gradient(circle at ${x.toFixed(1)}px ${y.toFixed(1)}px,#C4531C ${R.toFixed(1)}px,${rep} ${(R + .7).toFixed(1)}px)`; }
-function tisser() { const milieu = scrollY + V / 2, rs = ancres.map(a => a.el.getBoundingClientRect()), bas = document.documentElement.scrollHeight - V / 2 - 4;
-  const b = rs.map((r, n) => ({ x: ancres[n].bord ? ancres[n].bord() : r.left + r.width / 2, y: r.top + scrollY + r.height / 2 })); let i = 0, p = 0;
+const partA = k => ancres[k].rond ? 0 : .16, coupe = g => { const k = borne(Math.ceil(g) - 2, 0, ancres.length - 2); return [k, borne(g - 1 - k, 0, 1)]; };
+const routeDe = (k, p) => borne((p - partA(k)) / (1 - partA(k) - partA(k + 1)), 0, 1);
+function relever() { const milieu = scrollY + V / 2, rs = ancres.map(a => a.el.getBoundingClientRect()), bas = document.documentElement.scrollHeight - V / 2 - 4;
+  const b = rs.map((r, n) => ancres[n].ou ? ancres[n].ou(r) : ({ x: ancres[n].bord ? ancres[n].bord() : r.left + r.width / 2, y: r.top + scrollY + r.height / 2 })); let i = 0, p = 0, avantFin = 0;
   for (let k = 0; k < ancres.length - 1; k++) { const D = b[k + 1].y - b[k].y, T = borne(D - V * .66, V * .42, D * .8), reste = D - T;
     let deb = k ? b[k].y + reste * .55 : H * .34 + V / 2, fin = k ? b[k + 1].y - reste * .45 : Math.max(deb + V * .4, b[1].y - V * .1); fin = Math.min(fin, bas); deb = Math.min(deb, fin - 40);
-    const q = borne((milieu - deb) / (fin - deb), 0, 1); if (q > 0) { i = k; p = q; } }
+    let q = borne((milieu - deb) / (fin - deb), 0, 1); const nom = ancres[k].nom;
+    // les deux scènes partent quand leur objet est bien en vue, et vont jusqu'au bout
+    if (nom === 'phrase') q = milieu >= Math.min(bas - 10, Math.max(avantFin, rs[k + 1].bottom + scrollY + 12 - V / 2)) ? 1 : 0;
+    if (nom === 'point') q = milieu >= Math.min(bas - 10, Math.max(avantFin, rs[k + 1].bottom + scrollY + 14 - V / 2)) ? 1 : 0;
+    // un objet ne reste jamais à moitié rempli
+    if (q > 0 && q < 1) q = q < partA(k) ? 0 : q > 1 - partA(k + 1) ? 1 : q;
+    avantFin = fin; if (q > 0) { i = k; p = q; } }
+  const d = defile(); cap = d < 1 ? d : 1 + i + p; lieu = { rs, b, routes: [] }; }
+const routeN = k => lieu.routes[k] ??= (() => { const pts = chemin(k, lieu.b); let L = 0; if (pts.l) L = pts.l.reduce((a, b) => a + b); else for (let n = 1; n < pts.length; n++) L += Math.hypot(pts[n][0] - pts[n - 1][0], pts[n][1] - pts[n - 1][1]); return { pts, L }; })();
+// où est le cuivre dans la page, et combien de pixels vaut une unité du voyage à cet endroit
+function ou(g) { if (g < 1) return { y: astreY(), L: Math.max(200, longCrete), r: g }; const [k, p] = coupe(g), { pts, L } = routeN(k), r = routeDe(k, p); return { y: pts.scene && r * L < pts.scene ? (mot().y + mot().pied) / 2 : lelong(pts, r)[1], L: Math.max(200, L) / (1 - partA(k) - partA(k + 1)), r, k, p, pts, l: L }; }
+const astreY = () => centre(heureVue)[1], enVue = y => y > scrollY - rayon * 2 && y < scrollY + V + rayon * 2;
+const suivre = boucle(dt => { relever(); const vs = (scrollY - yAvant) / dt; yAvant = scrollY; elanPage = mel(elanPage, Math.abs(vs) > 6000 ? 0 : vs, .35); const avant = tete, sens = Math.sign(cap - tete);
+  if (!sens) { allure = 0; return false; }
+  // hors de l'écran, personne ne la suit : elle rejoint le bord de la vue d'un coup
+  let o = ou(tete), n = 0; while (!enVue(o.y) && Math.abs(cap - tete) > .02 && n++ < 400) { tete += sens * .02; if (tete < 1) heureVue = longeCrete(borne(place.x, 7.5, 19), H0 + bordG() / W * (H1 - H0), tete); o = ou(tete); }
+  if (!enVue(o.y)) tete = cap; const reste = Math.abs(cap - tete) * o.L, v = VITE(); let max = v, porte = 0;
+  if (o.pts) { if (o.r > 0 && o.r < 1) max *= mel(.5, 1, lisse(borne(Math.min(o.r, 1 - o.r) * o.l / 180, 0, 1))); const a = lelong(o.pts, Math.max(0, o.r - .004)), z = lelong(o.pts, Math.min(1, o.r + .004)), h = Math.hypot(z[0] - a[0], z[1] - a[1]) || 1; porte = Math.max(0, elanPage * sens * (z[1] - a[1]) / h); } // la page qui défile porte la boule, pour qu'elle reste à l'écran
+  allure = Math.min(allure + v / .35 * dt, max, Math.sqrt(2 * v / .35 * reste) + 8); const pas = (allure + porte) * dt;
+  tete = pas >= reste ? cap : tete + sens * pas / o.L; if (tete === cap) allure = Math.min(allure, 60);
+  if (Math.min(avant, tete) < 1) dessineColline(); tisser(); arrivees(); return tete !== cap; });
+function forme(x, y, w, h, rond) { fil.style.width = w.toFixed(1) + 'px'; fil.style.height = h.toFixed(1) + 'px'; fil.style.borderRadius = rond.toFixed(1) + 'px'; fil.style.transform = `translate(${(x - w / 2).toFixed(1)}px,${(y - h / 2).toFixed(1)}px)`; }
+function tisser() { const [i, p] = tete <= 1 ? [0, 0] : coupe(tete), { rs } = lieu;
   // trois temps : le cuivre se retire en boule, la boule voyage, le cuivre remplit l'objet suivant
-  const a0 = ancres[i].rond ? 0 : .16, a1 = ancres[i + 1].rond ? 0 : .16, route = borne((p - a0) / (1 - a0 - a1), 0, 1);
+  const a0 = partA(i), a1 = partA(i + 1), route = routeDe(i, p), vers = ancres[i + 1].nom;
   ancres.forEach((a, n) => remplir(a, rs[n], n === i ? (a0 ? 1 - p / a0 : p > 0 ? 0 : 1) : n === i + 1 ? (a1 ? (p - 1 + a1) / a1 : p < 1 ? 0 : 1) : 0));
-  const enRoute = route > 0 && route < 1; fil.style.visibility = enRoute ? 'visible' : 'hidden'; if (enRoute) { const [x, y] = lelong(chemin(i, b), mel(route, lisse(route), .6)); fil.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; } }
+  const { pts, L } = routeN(i), s = route * L, d = rayon * 2, attend = p === 1 && vers === 'phrase' && !ecrit; let vu = (route > 0 && route < 1) || attend, w = d, h = d, rond = rayon;
+  if (!ecrit) { // boule, puis curseur qui écrit, puis boule
+    let q = 0; if (vers === 'phrase') q = lisse(borne(1 - (L - s) / 110, 0, 1));
+    if (vers === 'rangee') { q = 1 - lisse(borne((s - pts.texte) / 60, 0, 1)); let reste = s, n = PHRASE.length; if (s < pts.texte) for (let j = 0; j < lignes.length; j++) { const l = pts.l[j * 2]; if (reste <= l) { const x = lignes[j].x0 + reste; n = (lignes[j].l.filter(c => c[1] <= x + corpsP * .14).at(-1) || [j ? lignes[j - 1].l.at(-1)[0] : 0])[0]; h = Math.min(reste, l - reste); break; } reste -= l + 1; }
+      const bout = s < pts.texte ? borne((h + 6) / 40, .12, 1) : 1; h = d; ecritJusqua(n); w = mel(d, corpsP * .07, q); h = mel(d, corpsP * .82, q) * bout; } else { w = mel(d, corpsP * .07, q); h = mel(d, corpsP * .82, q); }
+    rond = mel(Math.min(w, h) / 2, 0, q); miroir.classList.toggle('tenu', attend || (vers === 'rangee' && s > 0 && s < pts.texte)); }
+  if (!peint) { const m = mot(); if (vers === 'point') { const q = lisse(borne(1 - (L - s) / (rayon * 5), 0, 1)); w = h = mel(d, m.rp * 2, q); rond = w / 2; }
+    if (vers === 'finir') { vu = vu && s >= pts.scene; const q = lisse(borne((s - pts.scene) / 70, 0, 1)); w = h = mel(m.rb * 2, d, q); rond = w / 2; }
+    peindre(m, vers === 'finir' ? s : vers === 'point' && p === 1 ? 0 : -1, pts); }
+  fil.style.visibility = vu ? 'visible' : 'hidden'; if (vu) { const [x, y] = lelong(pts, route); forme(x, y, w, h, rond); } }
+// Le mot « Gratuit » : un cercle net part du point et gagne toutes les lettres, puis se resserre vers le pied du « i »
+let clePeint = ''; function peindre(m, s, pts) { let r = 0, y = m.y; const [f, t, c] = pts.scene ? pts.l : [1, 1, 1], blanc = peint || s >= f + t / 2;
+  if (s >= 0) { if (s < f) r = mel(m.rp + 1, m.loin, s / f); else if (s < f + t) r = m.loin; else if (s < f + t + c) { const u = (s - f - t) / c; y = m.pied - m.rb; r = mel(m.loin, m.rb, u); } }
+  const cle = r.toFixed(1) + '|' + y.toFixed(0) + '|' + blanc; if (cle === clePeint) return; clePeint = cle; motB[1].style.clipPath = `circle(${r.toFixed(1)}px at ${(m.x - m.gauche).toFixed(1)}px ${(y - m.haut).toFixed(1)}px)`; pointI[0].style.visibility = blanc ? '' : 'hidden';
+  // la copie blanche s'efface sous le cuivre, sinon ses bords restent visibles autour des lettres
+  const cx = m.x - m.gauche, cy = y - m.haut, R = r - .6; motB[0].style.clipPath = R > 0 ? `path(evenodd, "M-99 -99H${W + 99}V${corpsM * 2}H-99ZM${(cx - R).toFixed(1)} ${cy.toFixed(1)}a${R.toFixed(1)} ${R.toFixed(1)} 0 1 0 ${(2 * R).toFixed(1)} 0a${R.toFixed(1)} ${R.toFixed(1)} 0 1 0 ${(-2 * R).toFixed(1)} 0Z")` : ''; }
+function ecritJusqua(n) { if (n <= nbLu || nbLu === Infinity) return; nbLu = n >= PHRASE.length ? Infinity : n; ecrire(); }
+// Dès que la personne touche le champ, la phrase est à elle : le texte est posé, la boule quitte la ligne
+function rendsLaMain() { if (nbLu !== Infinity) { nbLu = Infinity; ecrire(true); } if (ecrit || !pret || calme()) return; miroir.classList.remove('tenu'); if (tete <= gare('phrase')) ecrit = true; else if (tete < gare('rangee')) { const k = ICI.phrase, { pts, L } = routeN(k); tete = Math.max(tete, 1 + k + partA(k) + pts.texte / L * (1 - partA(k) - partA(k + 1))); } filer(); }
+// Le poids : le « i » plie quand la boule se pose, le bouton aussi quand elle y tombe
+const tige = new Ressort(0, 240, 15), creuxB = new Ressort(0, 240, 15); let poseI = false, poseB = false;
+const plie = boucle(dt => { const a = tige.pas(dt), b = creuxB.pas(dt); tigeI.forEach(e => e.style.transform = tige.x ? `scaleY(${(1 - tige.x / 100).toFixed(4)})` : ''); pointI.forEach(e => e.style.transform = tige.x ? `translateY(${(tige.x / 100 * .51 * corpsM).toFixed(2)}px)` : ''); finir.style.transform = creuxB.x ? `translateY(${creuxB.x.toFixed(2)}px)` : ''; return a || b; });
+// Ce que chaque arrivée déclenche
+function arrivees() { if (tete >= gare('rangee') && !ecrit) { ecritJusqua(PHRASE.length); ecrit = true; miroir.classList.remove('tenu'); }
+  if (tete === gare('marches') && !montre4) { montre4 = true; contact(posee, .5); setTimeout(() => { if (touche4 || tete !== gare('marches')) return; sauter(1, 1); setTimeout(() => { if (!touche4) plan(); }, 2100); }, 900); }
+  if (tete >= gare('ton') && !montre5) { montre5 = true; setTimeout(() => { if (!touche5) vaTon(1); }, 700); }
+  if (!peint) { if (tete >= gare('point') && !poseI) { poseI = true; tige.v = 95; plie(); } if (tete < gare('point')) poseI = false;
+    if (tete > gare('finir') - partA(ICI.finir) && !poseB) { poseB = true; creuxB.v = 150; plie(); }
+    if (tete >= gare('finir')) { peint = true; peindre(mot(), -1, {}); } } }
 
 /* ---- Le défilement tient tout ensemble ---- */
 const ouvre = $('.ouverture'), phrase = $('.phrase');
-function defiler() { if (scrollY < H) dessineColline(); dessineTiroirs(); dessineMarches(); if (Math.abs(gy.but - gy.x) > .5) monteM();
+function defiler() { if (scrollY < H) dessineColline(); dessineTiroirs(); dessineMarches(); if (!saut && Math.abs(gy.but - gy.x) > .5) monteM();
   const r = phrase.getBoundingClientRect(), q = calme() ? 1 : lisse(borne((V - r.top) / (V * .8), 0, 1)); ouvre.style.clipPath = q < 1 ? `inset(0 ${mel(marge * .6, 0, q).toFixed(1)}px 0 round ${mel(TEL.matches ? 60 : 120, 0, q).toFixed(1)}px ${mel(TEL.matches ? 60 : 120, 0, q).toFixed(1)}px 0 0)` : ''; filer(); }
 let demande = false; addEventListener('scroll', () => { if (!demande) { demande = true; requestAnimationFrame(() => { demande = false; defiler(); }); } }, { passive: true });
 function mesure() { W = document.documentElement.clientWidth; V = innerHeight; H = accueil.offsetHeight; marge = parseFloat(getComputedStyle(phrase).paddingLeft); rayon = TEL.matches ? 30 : 34;
   if (TEL.matches) { const t = $('h1'); yPic = t.offsetTop + t.offsetHeight + 72; const basSuite = $('.suite').offsetTop; ampl = Math.max(110, basSuite - 100 - yPic) / .7; ici.style.top = yPic + ampl * .7 + 14 + 'px'; } else { ampl = TAB.matches ? Math.min(H * .52, W * .66) : H * .69; yPic = H - ampl; }
-  terre.setAttribute('viewBox', `0 0 ${W} ${H}`); items.forEach(m => { const r = document.createRange(); r.selectNodeContents(m.li.lastChild); m.larg = r.getBoundingClientRect().width; }); mesureTiroirs(); ecrire(true); plan(true); vaTon(ton, true); defiler(); }
+  terre.setAttribute('viewBox', `0 0 ${W} ${H}`); items.forEach(m => { const r = document.createRange(); r.selectNodeContents(m.li.lastChild); m.larg = r.getBoundingClientRect().width; }); corpsM = parseFloat(getComputedStyle(titre6).fontSize); mesureTiroirs(); if (!ecrit && nbLu !== Infinity) mesurePhrase(); ecrire(true); plan(true); vaTon(ton, true); defiler(); }
 
 compte(); parle(0, true);
-document.fonts.load('700 40px "Instrument Sans"').then(() => { mesure(); let large = innerWidth; addEventListener('resize', () => { if (innerWidth !== large || !TEL.matches) { large = innerWidth; mesure(); } });
+document.fonts.load('700 40px "Instrument Sans"').then(() => { if (!calme() && document.activeElement !== dite && dite.value === PHRASE) nbLu = 0; else ecrit = true; mesure(); let large = innerWidth; addEventListener('resize', () => { if (innerWidth !== large || !TEL.matches) { large = innerWidth; mesure(); } });
   pret = true; const fini = () => { leve.but = 1; items.forEach(m => { m.p.but = 1; m.long.but = m.t.min / 60; }); vue.but = 1; };
-  if (calme()) { fini(); [leve, vue, ...items.flatMap(m => [m.p, m.long])].forEach(r => r.pose(r.but)); defiler(); return; }
+  if (calme()) { place.pose(10.25); fini(); [leve, vue, ...items.flatMap(m => [m.p, m.long])].forEach(r => r.pose(r.but)); defiler(); return; }
   setTimeout(() => { leve.but = 1; colline(); }, 500); [...items].sort((a, b) => (b.t.dure ? 1 : 0) - (a.t.dure ? 1 : 0)).forEach((m, i) => setTimeout(() => { m.p.but = 1; m.long.but = m.t.min / 60; colline(); }, 620 + i * 80));
-  setTimeout(() => { vue.but = 1; colline(); }, 1500);
-  // chaque objet montre une fois, par son propre mouvement, qu'il bouge
-  setTimeout(() => { if (!prise && scrollY < 40) { elan.v = 6.5; colline(); } }, 2500);
+  setTimeout(() => { vue.but = 1; colline(); }, 1300);
+  // chaque objet montre une fois, par son propre mouvement, qu'il bouge ; la boule, elle, monte la matinée jusqu'à la meilleure heure
+  setTimeout(() => { if (!prise && place.x === 7.5) { place.but = 10.25; colline(); } }, 1900);
   aLaVue(tiroirs[4].li, 1, () => setTimeout(() => { if (!touche) { tiroirs[4].x.v = 2400; glisseT(); setTimeout(() => { if (!touche) { tiroirs[2].x.v = 2400; glisseT(); } }, 170); } }, 700));
-  aLaVue(dite, .8, () => { if (document.activeElement === dite || dite.value !== PHRASE) return; let n = 0; dite.value = ''; ecrire(); frappe = setInterval(() => { n++; dite.value = PHRASE.slice(0, n); ecrire(); if (n >= PHRASE.length) { clearInterval(frappe); frappe = 0; } }, 38); });
-  aLaVue(grimpe, 1, () => setTimeout(() => { if (!touche4) { gx.v = Math.min(1500, blocs[0].l.x * W * 7); gy.v = 420; monteM(); } }, 900));
-  aLaVue(rail, 1, () => setTimeout(() => { if (!touche5) vaTon(1); }, 1300));
+  // le curseur attend, seul, sur la ligne vide
+  aLaVue(dite, .3, () => { if (nbLu === 0) ecrire(true); });
 });
 </script></body></html>
